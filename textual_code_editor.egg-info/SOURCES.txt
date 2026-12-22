@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+textual_code_editor/__init__.py
+textual_code_editor/models.py
+textual_code_editor.egg-info/PKG-INFO
+textual_code_editor.egg-info/SOURCES.txt
+textual_code_editor.egg-info/dependency_links.txt
+textual_code_editor.egg-info/requires.txt
+textual_code_editor.egg-info/top_level.txt
+textual_code_editor/components/__init__.py
+textual_code_editor/components/tabbed_editor.py
+textual_code_editor/widgets/__init__.py
+textual_code_editor/widgets/content_viewer.py
+textual_code_editor/widgets/tab_bar.py

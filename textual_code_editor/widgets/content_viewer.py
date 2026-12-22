@@ -4,11 +4,10 @@ from typing import Optional
 from pathlib import Path
 
 from textual.widgets import Static
-from textual.text import Text
 from rich.syntax import Syntax
-from rich.text import Text as RichText
+from rich.text import Text
 
-from .models import FileTab
+from ..models import FileTab
 
 
 class FileContentViewer(Static):
@@ -37,11 +36,11 @@ class FileContentViewer(Static):
         self._line_scroll = 0
         self.page_size = 20
     
-    def render(self) -> RichText:
+    def render(self) -> Text:
         """Render file content with syntax highlighting and line numbers."""
         # Handle empty content
         if not self.file_tab.content or not self.file_tab.content.strip():
-            return RichText("[dim]No content[/dim]", style="dim")
+            return Text("[dim]No content[/dim]", style="dim")
         
         lines = self.file_tab.content.split("\n")
         language = self.file_tab.get_language()
@@ -75,7 +74,7 @@ class FileContentViewer(Static):
         if end < len(lines):
             rendered.append(f"... {len(lines) - end} more lines")
         
-        return RichText("\n".join(rendered))
+        return Text("\n".join(rendered))
     
     def action_cursor_down(self) -> None:
         """Move cursor down."""

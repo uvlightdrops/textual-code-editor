@@ -27,9 +27,6 @@ dev = [
     "pytest-cov>=4.0",
 ]
 
-[tool.setuptools]
-packages = ["textual_code_editor"]
-
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["textual_code_editor*"]
