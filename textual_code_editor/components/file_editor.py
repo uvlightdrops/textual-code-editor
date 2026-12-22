@@ -278,7 +278,7 @@ class FileEditorPane(Container):
             self._auto_save_timer = None
         
         try:
-            Path(self.file_path).write_text(self.editor.text)
+            Path(self.file_path).write_text(self.editor.text, encoding="utf-8")
             self._original_content = self.editor.text
             self.is_dirty = False
             return True
