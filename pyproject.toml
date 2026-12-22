@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "textual-code-editor"
+version = "0.1.0"
+description = "Reusable TUI code editor components for Textual"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Copilot", email = "223556219+Copilot@users.noreply.github.com"}
+]
+
+dependencies = [
+    "textual>=0.20.0",
+    "textual-vim-textarea>=0.1.0",
+    "rich>=13.0.0",
+    "pygments>=2.14.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=1.4.0",
+    "pytest-cov>=4.0",
+]
+
+[tool.setuptools]
+packages = ["textual_code_editor"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["textual_code_editor*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
